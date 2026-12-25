@@ -1,0 +1,92 @@
+{
+ "script": "make_septal_layer.py",
+ "src": "healthy_01_5pt/run_apd1",
+ "dst": "healthy_01_5pt/run_sept2",
+ "xml": "solver_healthy01_5pt_sept.xml",
+ "mesh": "healthy01_5pt_sept.vtu",
+ "speed": 1.25,
+ "conductivity": 0.541039,
+ "conductivity_fit": 0.5410391492338645,
+ "old_conductivity": 1.508846,
+ "calibration": "healthy_01_5pt/slab_layer/layer_cv_report.txt",
+ "calibration_points": [
+  [
+   "check_x",
+   1.5082,
+   1.999
+  ],
+  [
+   "layer_D0.500",
+   0.5,
+   1.205
+  ],
+  [
+   "layer_D1.000",
+   1.0,
+   1.659
+  ],
+  [
+   "layer_D2.000",
+   2.0,
+   2.272
+  ],
+  [
+   "layer_D4.000",
+   4.0,
+   3.116
+  ]
+ ],
+ "calibration_target": 2.0,
+ "slab_template": "healthy_01_5pt/slab_layer/check_x",
+ "tolerance": 0.02,
+ "lv_layer": 12,
+ "min_share": 0.01,
+ "cells": {
+  "2": 103,
+  "3": 1638,
+  "4": 6311,
+  "5": 10319,
+  "6": 10221,
+  "24": 54
+ },
+ "new_domains": {
+  "3": 26,
+  "4": 27,
+  "5": 28,
+  "6": 29
+ },
+ "kept_domains": [
+  2,
+  24
+ ],
+ "slowed": 28489,
+ "kept_cells": 157,
+ "stray_cells": 261,
+ "start": {
+  "LV_sept": 6.0,
+  "LV_ant": 6.0
+ },
+ "start_times": {
+  "LV_sept": 6.0,
+  "LV_ant": 6.0,
+  "LV_post": 1.0,
+  "RV_mod": 6.0,
+  "RV_sept": 6.0
+ },
+ "amp": -142.856,
+ "amp_old": {
+  "LV_sept": -71.428,
+  "LV_ant": -71.428,
+  "LV_post": -71.428,
+  "RV_mod": -71.428,
+  "RV_sept": -71.428
+ },
+ "capture": {
+  "dir": "capture_check",
+  "ms": 20.0,
+  "frame_ms": 1.0,
+  "limit_ms": 5.0,
+  "np": 8
+ },
+ "failed": []
+}

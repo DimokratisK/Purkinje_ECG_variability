@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Stochastic Purkinje network growth and 12-lead ECG variability in cardiac digital twins: code"
+type: software
+license: MIT
+authors:
+  - family-names: Kiziridis
+    given-names: Dimokratis
+    affiliation: "University of Ioannina; Biomedical Research Institute, FORTH"
+  - family-names: Linardopoulos
+    given-names: Panagiotis
+    affiliation: "University of Ioannina; Biomedical Research Institute, FORTH"
+  - family-names: Anyfanti
+    given-names: Zoi
+    affiliation: "University of Ioannina; Biomedical Research Institute, FORTH"
+  - family-names: Papaioannou
+    given-names: Myrto
+    affiliation: "University of Ioannina; Biomedical Research Institute, FORTH"
+  - family-names: Tsakanikas
+    given-names: Vasilis D.
+    affiliation: "University of Ioannina; Biomedical Research Institute, FORTH"
+  - family-names: Fotiadis
+    given-names: Dimitrios I.
+    affiliation: "University of Ioannina; Biomedical Research Institute, FORTH"
+keywords:
+  - Purkinje network
+  - cardiac digital twin
+  - pseudo-ECG
+  - stochastic simulator
+  - surrogate model

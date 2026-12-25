@@ -1,0 +1,11 @@
+# The paper's results were computed with Python 3.10.12 and these versions:
+numpy==1.23.5
+scipy==1.10.1
+vtk==9.3.1
+matplotlib==3.7.1
+# heart_model/ (part A of docs/run_order.md); meshio for check_activation.py only
+pyvista
+meshio
+# Purkinje/scripts/verify_robust.py and Purkinje/checks/robust/reml_check.py (statsmodels: the REML comparison)
+pandas
+statsmodels

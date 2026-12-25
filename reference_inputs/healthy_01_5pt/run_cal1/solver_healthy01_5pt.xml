@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- =====================================================================
+     svMultiPhysics EP + pseudo-ECG, five stimulus points (MedalCare-XL fascicular sites, Durrer 1970),
+     no fast layer, no Purkinje network.
+     Mesh: healthy01_5pt.vtu (place_stimuli_5pt.py; run settings from solver_ventricles_coarse_v2_B_layers.xml).
+     DOMAIN_ID: 1 = LV endocardial, 2 = LV mid-myocardial, 3 = LV epicardial, 4 = RV endocardial, 5 = RV mid-myocardial, 6 = RV epicardial (no stimulus);
+     7-11 = LV_sept, LV_ant, LV_post, RV_mod, RV_sept (~8 mm3 subendocardial blocks, ttp_endocardium_parameters.xml).
+     LV sites Start_time 1.0 ms, RV sites 6.0 ms; pulse -71.428 x 2.0 ms.
+     One conductivity everywhere: isotropic 0.012571, anisotropic 0.082715 mm2/ms
+     Time_step_size 0.1 ms x Number_of_time_steps 1000.
+     Needs in the run folder: ttp_endocardium_parameters.xml, ttp_epicardium_parameters.xml, ttp_midmyocardium_parameters.xml, x/y/z_coords.dat (electrodes in this mesh's coordinates).
+     ===================================================================== -->
+<svMultiPhysicsFile version="0.1">
+
+<GeneralSimulationParameters>
+  <Continue_previous_simulation> false </Continue_previous_simulation>
+  <Number_of_spatial_dimensions> 3 </Number_of_spatial_dimensions>
+  <Number_of_time_steps> 1000 </Number_of_time_steps>
+  <Time_step_size> 0.1 </Time_step_size>
+  <Spectral_radius_of_infinite_time_step> 0.50 </Spectral_radius_of_infinite_time_step>
+  <Searched_file_name_to_trigger_stop> STOP_SIM </Searched_file_name_to_trigger_stop>
+  <Save_results_to_VTK_format> true </Save_results_to_VTK_format>
+  <Name_prefix_of_saved_VTK_files> result </Name_prefix_of_saved_VTK_files>
+  <Increment_in_saving_VTK_files> 20 </Increment_in_saving_VTK_files>
+  <Start_saving_after_time_step> 1 </Start_saving_after_time_step>
+  <Increment_in_saving_restart_files> 10000 </Increment_in_saving_restart_files>
+  <Convert_BIN_to_VTK_format> 0 </Convert_BIN_to_VTK_format>
+  <Verbose> 1 </Verbose>
+  <Warning> 1 </Warning>
+  <Debug> 0 </Debug>
+</GeneralSimulationParameters>
+
+<Add_mesh name="msh">
+  <Mesh_file_path> healthy01_5pt.vtu </Mesh_file_path>
+  <Fiber_direction_file_path> healthy01_5pt.vtu </Fiber_direction_file_path>
+  <Domain_file_path> healthy01_5pt.vtu </Domain_file_path>
+</Add_mesh>
+
+<Add_equation type="CEP">
+  <Coupled> true </Coupled>
+  <Min_iterations> 1 </Min_iterations>
+  <Max_iterations> 1 </Max_iterations>
+  <Tolerance> 1e-12 </Tolerance>
+
+  <Domain id="1">   <!-- LV endocardial, no stimulus -->
+    <Electrophysiology_model> TTP </Electrophysiology_model>
+    <Isotropic_conductivity> 0.012571 </Isotropic_conductivity>
+    <Anisotropic_conductivity> 0.082715 </Anisotropic_conductivity>
+    <Include_xml> ttp_endocardium_parameters.xml </Include_xml>
+    <ODE_solver> FE </ODE_solver>
+  </Domain>
+  <Domain id="2">   <!-- LV mid-myocardial, no stimulus -->
+    <Electrophysiology_model> TTP </Electrophysiology_model>
+    <Isotropic_conductivity> 0.012571 </Isotropic_conductivity>
+    <Anisotropic_conductivity> 0.082715 </Anisotropic_conductivity>
+    <Include_xml> ttp_midmyocardium_parameters.xml </Include_xml>
+    <ODE_solver> FE </ODE_solver>
+  </Domain>
+  <Domain id="3">   <!-- LV epicardial, no stimulus -->
+    <Electrophysiology_model> TTP </Electrophysiology_model>
+    <Isotropic_conductivity> 0.012571 </Isotropic_conductivity>
+    <Anisotropic_conductivity> 0.082715 </Anisotropic_conductivity>
+    <Include_xml> ttp_epicardium_parameters.xml </Include_xml>
+    <ODE_solver> FE </ODE_solver>
+  </Domain>
+  <Domain id="4">   <!-- RV endocardial, no stimulus -->
+    <Electrophysiology_model> TTP </Electrophysiology_model>
+    <Isotropic_conductivity> 0.012571 </Isotropic_conductivity>
+    <Anisotropic_conductivity> 0.082715 </Anisotropic_conductivity>
+    <Include_xml> ttp_endocardium_parameters.xml </Include_xml>
+    <ODE_solver> FE </ODE_solver>
+  </Domain>
+  <Domain id="5">   <!-- RV mid-myocardial, no stimulus -->
+    <Electrophysiology_model> TTP </Electrophysiology_model>
+    <Isotropic_conductivity> 0.012571 </Isotropic_conductivity>
+    <Anisotropic_conductivity> 0.082715 </Anisotropic_conductivity>
+    <Include_xml> ttp_midmyocardium_parameters.xml </Include_xml>
+    <ODE_solver> FE </ODE_solver>
+  </Domain>
+  <Domain id="6">   <!-- RV epicardial, no stimulus -->
+    <Electrophysiology_model> TTP </Electrophysiology_model>
+    <Isotropic_conductivity> 0.012571 </Isotropic_conductivity>
+    <Anisotropic_conductivity> 0.082715 </Anisotropic_conductivity>
+    <Include_xml> ttp_epicardium_parameters.xml </Include_xml>
+    <ODE_solver> FE </ODE_solver>
+  </Domain>
+  <Domain id="7">   <!-- LV_sept (x_lv,sept, LV), 43 tets, 7.9 mm3, fires 0 ms after LV onset -->
+    <Electrophysiology_model> TTP </Electrophysiology_model>
+    <Isotropic_conductivity> 0.012571 </Isotropic_conductivity>
+    <Anisotropic_conductivity> 0.082715 </Anisotropic_conductivity>
+    <Include_xml> ttp_endocardium_parameters.xml </Include_xml>
+    <Stimulus type="Istim">
+      <Amplitude> -71.428 </Amplitude> <Start_time> 1.0 </Start_time>
+      <Duration> 2.0 </Duration> <Cycle_length> 10000.0 </Cycle_length>
+    </Stimulus>
+    <ODE_solver> FE </ODE_solver>
+  </Domain>
+  <Domain id="8">   <!-- LV_ant (x_lv,ant, LV), 44 tets, 7.8 mm3, fires 0 ms after LV onset -->
+    <Electrophysiology_model> TTP </Electrophysiology_model>
+    <Isotropic_conductivity> 0.012571 </Isotropic_conductivity>
+    <Anisotropic_conductivity> 0.082715 </Anisotropic_conductivity>
+    <Include_xml> ttp_endocardium_parameters.xml </Include_xml>
+    <Stimulus type="Istim">
+      <Amplitude> -71.428 </Amplitude> <Start_time> 1.0 </Start_time>
+      <Duration> 2.0 </Duration> <Cycle_length> 10000.0 </Cycle_length>
+    </Stimulus>
+    <ODE_solver> FE </ODE_solver>
+  </Domain>
+  <Domain id="9">   <!-- LV_post (x_lv,post, LV), 47 tets, 7.9 mm3, fires 0 ms after LV onset -->
+    <Electrophysiology_model> TTP </Electrophysiology_model>
+    <Isotropic_conductivity> 0.012571 </Isotropic_conductivity>
+    <Anisotropic_conductivity> 0.082715 </Anisotropic_conductivity>
+    <Include_xml> ttp_endocardium_parameters.xml </Include_xml>
+    <Stimulus type="Istim">
+      <Amplitude> -71.428 </Amplitude> <Start_time> 1.0 </Start_time>
+      <Duration> 2.0 </Duration> <Cycle_length> 10000.0 </Cycle_length>
+    </Stimulus>
+    <ODE_solver> FE </ODE_solver>
+  </Domain>
+  <Domain id="10">   <!-- RV_mod (x_rv,mod, RV), 65 tets, 8.5 mm3, fires 5 ms after LV onset -->
+    <Electrophysiology_model> TTP </Electrophysiology_model>
+    <Isotropic_conductivity> 0.012571 </Isotropic_conductivity>
+    <Anisotropic_conductivity> 0.082715 </Anisotropic_conductivity>
+    <Include_xml> ttp_endocardium_parameters.xml </Include_xml>
+    <Stimulus type="Istim">
+      <Amplitude> -71.428 </Amplitude> <Start_time> 6.0 </Start_time>
+      <Duration> 2.0 </Duration> <Cycle_length> 10000.0 </Cycle_length>
+    </Stimulus>
+    <ODE_solver> FE </ODE_solver>
+  </Domain>
+  <Domain id="11">   <!-- RV_sept (x_rv,sept, RV), 52 tets, 8.1 mm3, fires 5 ms after LV onset -->
+    <Electrophysiology_model> TTP </Electrophysiology_model>
+    <Isotropic_conductivity> 0.012571 </Isotropic_conductivity>
+    <Anisotropic_conductivity> 0.082715 </Anisotropic_conductivity>
+    <Include_xml> ttp_endocardium_parameters.xml </Include_xml>
+    <Stimulus type="Istim">
+      <Amplitude> -71.428 </Amplitude> <Start_time> 6.0 </Start_time>
+      <Duration> 2.0 </Duration> <Cycle_length> 10000.0 </Cycle_length>
+    </Stimulus>
+    <ODE_solver> FE </ODE_solver>
+  </Domain>
+
+  <Output type="Spatial">
+    <Membrane_potential> true </Membrane_potential>
+    <Ionic_state_variables> false </Ionic_state_variables>
+  </Output>
+
+  <LS type="GMRES">
+    <Linear_algebra type="fsils"> <Preconditioner> fsils </Preconditioner> </Linear_algebra>
+    <Max_iterations> 100 </Max_iterations>
+    <Tolerance> 1e-12 </Tolerance>
+    <Krylov_space_dimension> 50 </Krylov_space_dimension>
+  </LS>
+
+  <ECGLeads>
+    <X_coords_file_path> x_coords.dat </X_coords_file_path>
+    <Y_coords_file_path> y_coords.dat </Y_coords_file_path>
+    <Z_coords_file_path> z_coords.dat </Z_coords_file_path>
+  </ECGLeads>
+
+</Add_equation>
+
+</svMultiPhysicsFile>
